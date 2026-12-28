@@ -19,6 +19,12 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- Overrides the version Spring Boot 3.5.6 manages (1.20.6). Docker Engine 29 on
+             current CI runners refuses Engine API below 1.40, and every Testcontainers up
+             to 1.20.x asks docker-java for 1.32, so the daemon answers 400 and no container
+             ever starts. 1.21.4 is the 1.x release made for this: it requests 1.44 and
+             falls back only if the daemon is older. -->
+        <testcontainers.version>1.21.4</testcontainers.version>
     </properties>
 
     <dependencies>
