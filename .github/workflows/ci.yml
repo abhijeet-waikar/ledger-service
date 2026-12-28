@@ -5,6 +5,16 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  # GitHub's ubuntu-latest runners moved to a Docker daemon that requires Engine API
+  # 1.40 or newer. The docker-java client that Spring Boot 3.5.6 pins (via Testcontainers
+  # 1.20.6) negotiates down to 1.32, so the daemon answers 400 and Testcontainers never
+  # gets a client at all -- every *IT test then dies in its static @Container initialiser
+  # with ExceptionInInitializerError, which looks like a code failure and is not one.
+  # Docker Desktop on macOS still accepts 1.32, which is why this passes locally.
+  # Pinning the version here is the narrow fix; bumping Testcontainers is the broad one.
+  DOCKER_API_VERSION: "1.44"
+
 jobs:
   build:
     runs-on: ubuntu-latest
