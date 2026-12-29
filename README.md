@@ -1,5 +1,7 @@
 # ledger-service
 
+[![ci](https://github.com/abhijeet-waikar/ledger-service/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abhijeet-waikar/ledger-service/actions/workflows/ci.yml)
+
 A multi-tenant **double-entry payments ledger** in Java 21 / Spring Boot 3.5.
 
 It shows how a payments backend avoids the classic failure modes: double charges on retries, lost updates under concurrency, deadlocks, and events that disagree with the database.
